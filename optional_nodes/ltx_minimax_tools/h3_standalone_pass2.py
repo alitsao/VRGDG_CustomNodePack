@@ -181,11 +181,8 @@ class VRGDG_H3StandaloneUnloadModels:
     CATEGORY = "VRGDG/MiniMax H3"
     DESCRIPTION = "Offloads resident models from VRAM after the last pass, before the final video VAE decode."
 
-    @classmethod
-    def IS_CHANGED(cls, **kwargs) -> float:
-        # A cached sampler output can be decoded again; the unload must still run before that decode.
-        return float("nan")
-
+    # No IS_CHANGED here: forcing this node to run would also re-run every node after it,
+    # so a small change at the end of a workflow would repeat a whole sampling pass.
     def unload(self, value: object) -> tuple:
         comfy.model_management.unload_all_models()
         comfy.model_management.soft_empty_cache()
