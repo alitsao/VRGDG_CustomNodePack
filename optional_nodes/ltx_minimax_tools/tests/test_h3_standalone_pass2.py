@@ -4,7 +4,6 @@ from contextlib import redirect_stdout
 import importlib
 import io
 import json
-import math
 from pathlib import Path
 import sys
 import tempfile
@@ -103,13 +102,15 @@ class StandaloneTests(unittest.TestCase):
                             self.assertTrue(torch.equal(a[1], b[1]))
                             self.assertTrue(torch.equal(a[2], b[2]))
 
-    def test_unload_passes_the_value_through_every_run(self):
+    def test_unload_passes_the_value_through(self):
         value = object()
         with patch.object(nodes.comfy.model_management, "unload_all_models") as unload, \
                 patch.object(nodes.comfy.model_management, "soft_empty_cache"):
             self.assertIs(nodes.VRGDG_H3StandaloneUnloadModels().unload(value)[0], value)
         unload.assert_called_once()
-        self.assertTrue(math.isnan(nodes.VRGDG_H3StandaloneUnloadModels.IS_CHANGED()))
+
+    def test_unload_lets_comfyui_reuse_the_nodes_after_it(self):
+        self.assertFalse(hasattr(nodes.VRGDG_H3StandaloneUnloadModels, "IS_CHANGED"))
 
     def test_backend_uses_registered_lbh_node_and_rejects_unknown_paths(self):
         class Backend:
