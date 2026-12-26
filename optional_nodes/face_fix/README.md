@@ -4,7 +4,7 @@
 
 **Sharp, natural faces in wide shots. Built into a ready-to-run 2 pass workflow.**
 
-[Video tutorial](#video-tutorial) · [Demos](#demos) · [Workflows](#pick-a-workflow) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limits](#when-to-use-the-normal-version) · [Repair a finished video](#repair-a-video-you-already-have)
+[Video tutorial](#video-tutorial) · [Demos](#demos) · [Workflows](#pick-a-workflow) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Multiple faces](#what-if-several-faces-are-visible) · [Limits](#when-to-use-the-normal-version) · [Repair a finished video](#repair-a-video-you-already-have)
 
 <a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@d495c1c/optional_nodes/face_fix/demo/rink_booth.mp4"><img src="demo/rink_booth.webp" width="100%" alt="A singer on roller skates far from the camera. Left: the normal pass 2, with a smeared face. Right: the same shot with the face fix, with a clear face."></a>
 
@@ -99,6 +99,14 @@ flowchart LR
 2. **Refine.** H3 redraws only that square, using your character sheet, the close-ups and the song, so the lips stay in sync.
 3. **Paste.** Only the person goes back over the normal pass 2. The background stays as it was.
 
+## What if several faces are visible?
+
+**HQ and LowVRAM follow one face at a time.** They don’t automatically pick the person closest to the camera or the largest face in the frame. For each shot, the tracker favors faces it detects confidently and can follow without sudden jumps in position or size.
+
+A background face can win, especially if the main character turns away or leaves the frame. The tracker can switch people, even within a shot. The character sheet and close-ups guide how H3 redraws the face. They don’t tell the tracker who to follow.
+
+Check the **yellow box** in the `check_picture` preview. It shows five moments from each shot. If the box follows the wrong person, add that shot number to `skip_shots` and run again to keep the NORMAL version for that shot. `force_shots` can enable a repair, but it can’t select a person.
+
 ## When to use the normal version
 
 The face fix can go wrong when:
@@ -109,7 +117,7 @@ The face fix can go wrong when:
 
 **Swap those shots in your video editor.** Put the NORMAL video over the FACE FIX video for that shot. The shot list in the workflow gives you the time of every shot. You can also type the shot number in `skip_shots` and press Run again.
 
-It fixes one person per shot, so it works best in scenes with one main character. Near faces can come out a little softer than in the normal version.
+Faces close to the camera can look a little softer than in the normal version.
 
 ## Repair a video you already have
 
