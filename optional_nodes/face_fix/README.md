@@ -4,7 +4,7 @@
 
 **Sharp, natural faces in wide shots. Built into a ready-to-run 2 pass workflow.**
 
-[Demos](#demos) · [Workflows](#pick-a-workflow) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limits](#when-to-use-the-normal-version) · [Repair a finished video](#repair-a-video-you-already-have)
+[Video tutorial](#video-tutorial) · [Demos](#demos) · [Workflows](#pick-a-workflow) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limits](#when-to-use-the-normal-version) · [Repair a finished video](#repair-a-video-you-already-have)
 
 <a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@d495c1c/optional_nodes/face_fix/demo/rink_booth.mp4"><img src="demo/rink_booth.webp" width="100%" alt="A singer on roller skates far from the camera. Left: the normal pass 2, with a smeared face. Right: the same shot with the face fix, with a clear face."></a>
 
@@ -15,6 +15,14 @@
 When a person is far from the camera, their face gets very few pixels, and the video model can't draw it well. The face fix cuts out the face, lets H3 work on it at 1024 x 1024, and puts it back into the shot.
 
 **Every run saves both videos,** the normal one and the face-fixed one, with the same length and timing. You can pick the better version shot by shot.
+
+## Video tutorial
+
+A full walkthrough of the HQ workflow: what to install, how to fill in every input, what each pass does, and how to check the result. The LowVRAM workflow works the same way.
+
+<a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@08a257c/optional_nodes/face_fix/demo/tutorial.mp4"><img src="demo/tutorial.webp" width="100%" alt="Preview of the tutorial: a before and after of a face, the workflow in ComfyUI, and the normal and face fix videos side by side"></a>
+
+**[▶ Watch the full tutorial with sound (6:08)](https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@08a257c/optional_nodes/face_fix/demo/tutorial.mp4)**
 
 ## Demos
 
