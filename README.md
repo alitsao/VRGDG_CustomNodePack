@@ -14,6 +14,8 @@ Faces in wide shots stay sharp and natural. Two ready-to-run workflows make a sc
 
 **[See how a full music video was made with it, from 3D to the final cut →](demos/i-missed-me-3d/README.md)**
 
+**[New: a music video with four people in it, planned with a 3D video →](demos/happy-for-a-minute-3d/README.md)**
+
 ## What's included
 
 | Node group | Nodes | Features |
