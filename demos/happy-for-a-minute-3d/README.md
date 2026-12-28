@@ -25,7 +25,7 @@ The two are lined up shot by shot here, because H3 sometimes cuts a little earli
 
 This is how I made *Happy for a Minute*, a 3:06 music video in a 90s bowling alley. It has a singer, three friends with their own looks, and a few strangers in the background. There are no start frames in it. Every scene is reference to video in ComfyUI with MiniMax H3.
 
-The short version: my AI agents built the bowling alley in 3D and planned every shot in it. Each person is a simple doll in the colors of their real clothes, with a white nose that shows which way they face, and **no arms**. H3 gets the camera, the cuts and the positions from that 3D video, the looks from pictures, and every arm, hand and leg movement from the prompt.
+The short version: my AI agents built the bowling alley in my 3D Director app and planned every shot in it. Each person is a simple doll in the colors of their real clothes, with a white nose that shows which way they face, and **no arms**. H3 gets the camera, the cuts and the positions from that 3D video, the looks from pictures, and every arm, hand and leg movement from the prompt.
 
 It uses the same idea as [I Missed Me](../i-missed-me-3d/README.md), which had one girl alone in a roller rink. This time there are four people in the room, so the new parts are how H3 knows who is who, how to stop it from copying the 3D bodies, and how to fix only the singer's face in a group.
 
@@ -71,7 +71,9 @@ These are the pictures I used. Click a grid to see it bigger.
 
 ### 3. The 3D world
 
-I had Astra build the bowling alley as a web page (Three.js) that opens in a browser, based on the reference pictures. It has the twelve lanes, the ball returns, the seats, the shoe counter, the snack bar, the glass doors and a virtual camera. It loads a shot list from a JSON file and places the cameras by itself.
+I made the 3D world with an early version of my **3D Director** app. It runs in the browser, and an AI agent builds the place in it for you. I had Astra build the bowling alley from the reference pictures. It has the twelve lanes, the ball returns, the seats, the shoe counter, the snack bar, the glass doors and a virtual camera. The app loads a shot list from a JSON file, places the cameras by itself and plays the whole video with the song.
+
+I'm working on a tutorial that shows how to make your own 3D world with it.
 
 There is a guide file next to it that explains the JSON format, the coordinates and the landmarks. That guide is what lets another agent write shots for it.
 
@@ -228,4 +230,4 @@ About **4 to 5 hours of my own time** and **just under 10 hours of rendering**, 
 - **[I Missed Me](../i-missed-me-3d/README.md):** the full process of the first video made this way.
 - **[Video Builder](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl):** for full-length music videos, with automated scene generation, timing and stitching.
 
-The 3D scenes were made with an early version of my 3D Director Studio. It's still a work in progress and isn't part of this pack yet.
+The 3D world was made with an early version of my 3D Director app. It's still a work in progress and isn't part of this pack yet. A tutorial is on the way.
