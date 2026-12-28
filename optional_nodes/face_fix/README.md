@@ -4,7 +4,7 @@
 
 **Sharp, natural faces in wide shots. Built into a ready-to-run 2 pass workflow.**
 
-[Video tutorial](#video-tutorial) · [Demos](#demos) · [Workflows](#pick-a-workflow) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Several people](#videos-with-more-than-one-person) · [Limits](#when-to-use-the-normal-version) · [Repair a finished video](#repair-a-video-you-already-have)
+[Video tutorials](#video-tutorials) · [Demos](#demos) · [Workflows](#pick-a-workflow) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Several people](#videos-with-more-than-one-person) · [Limits](#when-to-use-the-normal-version) · [Repair a finished video](#repair-a-video-you-already-have)
 
 <a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@d495c1c/optional_nodes/face_fix/demo/rink_booth.mp4"><img src="demo/rink_booth.webp" width="100%" alt="A singer on roller skates far from the camera. Left: the normal pass 2, with a smeared face. Right: the same shot with the face fix, with a clear face."></a>
 
@@ -16,13 +16,23 @@ When a person is far from the camera, their face gets very few pixels, and the v
 
 **Every run saves both videos,** the normal one and the face-fixed one, with the same length and timing. You can pick the better version shot by shot.
 
-## Video tutorial
+## Video tutorials
+
+### One person
 
 A full walkthrough of the HQ workflow: what to install, how to fill in every input, what each pass does, and how to check the result. The LowVRAM workflow works the same way.
 
 <a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@08a257c/optional_nodes/face_fix/demo/tutorial.mp4"><img src="demo/tutorial.webp" width="100%" alt="Preview of the tutorial: a before and after of a face, the workflow in ComfyUI, and the normal and face fix videos side by side"></a>
 
 **[▶ Watch the full tutorial with sound (6:08)](https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@08a257c/optional_nodes/face_fix/demo/tutorial.mp4)**
+
+### More than one person
+
+How to fix the right face when several people are in the video: which pictures to load, how to check who it picked, and what to type in `pick_person`, `others_say` and `skip_shots`. It also shows which steps run again when you change something.
+
+<a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@89f7ce0/optional_nodes/face_fix/demo/tutorial_multi_person.mp4"><img src="demo/tutorial_multi_person.webp" width="100%" alt="Preview of the tutorial: the old workflow follows the wrong person, the new one finds the singer, the check picture with letters, and pick_person set to 2=B"></a>
+
+**[▶ Watch the full tutorial with sound (8:29)](https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@89f7ce0/optional_nodes/face_fix/demo/tutorial_multi_person.mp4)**
 
 ## Demos
 
@@ -110,7 +120,7 @@ flowchart LR
 
 ## Videos with more than one person
 
-The workflows for several people look for **one person you choose**, and leave everybody else as they are.
+The workflows for several people look for **one person you choose**, and leave everybody else as they are. The [video tutorial](#more-than-one-person) shows every step.
 
 1. Load the character sheet of the person to fix in **PICTURE 1**, and close-ups of the same person in **PICTURE 2**. Load the normal ref image of the other person in **PICTURE 3**. It is optional: H3 uses it to make the video, the face fix does not need it.
 2. The workflow compares every face in the video with those pictures and follows the one that matches, also when people cross or stand close together.
@@ -118,10 +128,19 @@ The workflows for several people look for **one person you choose**, and leave e
 
 **Check the result in the CHECK picture.** Yellow is the person who gets fixed, blue is everybody else, and every face has a letter.
 
-- **Wrong person?** Type the shot and the right letter in `pick_person`, for example `2=B`, and press Run again. `5=A+C` joins two pieces of the same person, and `7=none` leaves a shot as it is. Only the face part is made again.
+- **Wrong person?** Type the shot and the right letter in `pick_person`, for example `2=B`, and press Run again. `5=A+C` joins two pieces of the same person, and `7=none` leaves a shot as it is.
 - **Somebody else sings or speaks too?** Type their words in `others_say`, one line each. Without this, your person moves the lips to them.
 - **Face already large?** The shot list tells you to compare that shot with the NORMAL video, which can look better there.
 - **People who look very much alike,** such as twins, can be mixed up. Use `pick_person` for those shots.
+
+**What runs again when you press Run?**
+
+| You changed | What is made again |
+| --- | --- |
+| `pick_person` or `others_say` | Only the face fix part |
+| `skip_shots` | Only the last step, which puts the video back together |
+| The seed, the prompt or a picture | The whole scene |
+| Anything, after ComfyUI was closed or when it was started with `--cache-none` | The whole scene |
 
 It fixes one person per run. The first run downloads a small face recognition model by itself ([SFace](https://huggingface.co/opencv/face_recognition_sface), 39 MB, Apache 2.0). It runs on your own PC, and nothing is uploaded.
 
