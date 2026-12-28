@@ -3,9 +3,13 @@ import importlib
 
 _MODULES = (
     ".VRGDG_StandaloneFaceFixNodes",
+    ".VRGDG_FaceFixH3Nodes",
+    ".VRGDG_FaceFixLongNodes",
     ".VRGDG_VideoEnhanceNodes",
     ".VRGDG_StandaloneVideoEnhancerNodes",
     ".VRGDG_ImagePasteBack",
+    ".VRGDG_H3FacePassNodes",
+    ".VRGDG_H3FaceMatchNodes",
 )
 
 NODE_CLASS_MAPPINGS = {}

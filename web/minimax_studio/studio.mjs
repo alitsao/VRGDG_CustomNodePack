@@ -186,7 +186,6 @@ function addStyles() {
     .vmx-req.missing .vmx-dot { background: #f87171; }
     .vmx-req-name { color: #e8eaf0; }
     .vmx-req-sub { color: #7d8494; font-size: 11.5px; word-break: break-all; }
-    .vmx-req-note { color: #f3c58a; font-size: 11.5px; }
     .vmx-req a, .vmx-opt a { color: #9ec9ff; text-decoration: none; white-space: nowrap; font-size: 12px; }
     .vmx-req a:hover, .vmx-opt a:hover { text-decoration: underline; }
     .vmx-opts { margin: 4px 0 2px; display: flex; flex-direction: column; gap: 3px; }
@@ -641,8 +640,7 @@ class MiniMaxStudio {
       if (!pack.installed) missing += 1;
       return `<div class="vmx-req ${pack.installed ? "" : "missing"}"><i class="vmx-dot"></i>
         <div><div class="vmx-req-name">${esc(pack.name)}</div>
-          ${pack.installed ? "" : `<div class="vmx-req-sub">${pack.note ? "" : "Not installed. Restart ComfyUI after installing."}</div>`}
-          ${pack.note ? `<div class="vmx-req-note">${esc(pack.note)}</div>` : ""}</div>
+          ${pack.installed ? "" : `<div class="vmx-req-sub">Not installed. Restart ComfyUI after installing.</div>`}</div>
         <a href="${esc(pack.url)}" target="_blank" rel="noopener">GitHub ↗</a></div>`;
     }).join("");
     const modelRows = models[mode].map((row) => {

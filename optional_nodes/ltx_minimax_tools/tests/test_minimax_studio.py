@@ -126,7 +126,7 @@ class MiniMaxStudioTests(unittest.TestCase):
         self.assertEqual(defaults["image_to_video"]["diffusion_model"], "minimax_h3_fl2va_pruned_int8_convrot.safetensors")
 
     def test_requirements_report_installed_files_and_links(self):
-        installed = {"DiffusionModelLoaderKJ": 1, "MinimaxH3LatentUpscaler3D": 1, "MiniMaxH3ImageToVideo": 1,
+        installed = {"DiffusionModelLoaderKJ": 1, "MiniMaxH3LatentUpscaleWithModel": 1, "MiniMaxH3ImageToVideo": 1,
                      "MiniMaxH3ReferenceToVideo": 1, "MiniMaxH3SigmaShift": 1, "ComfyMathExpression": 1}
         with patch.object(core.nodes, "NODE_CLASS_MAPPINGS", installed):
             report = core.requirements()
@@ -134,10 +134,8 @@ class MiniMaxStudioTests(unittest.TestCase):
         self.assertTrue(packs["ComfyUI (latest)"]["installed"])
         self.assertTrue(packs["ComfyUI-KJNodes"]["installed"])
         self.assertFalse(packs["ComfyUI-VideoHelperSuite"]["installed"])
-        self.assertNotIn("note", packs["ComfyUI-VideoHelperSuite"])
-        upscaler_pack = packs["Comfyui_Minimax_h3_latent_Upscaler"]
-        self.assertFalse(upscaler_pack["installed"])
-        self.assertIn("Aug 28", upscaler_pack["note"])
+        # pass 2 falls back to ComfyUI's own upscaler, so the separate upscaler pack is not required
+        self.assertNotIn("Comfyui_Minimax_h3_latent_Upscaler", packs)
 
         rows = {row["key"]: row for row in report["models"]["reference_to_video"]}
         video = rows["diffusion_model"]["options"]

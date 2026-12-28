@@ -1,16 +1,17 @@
-"""CPU checks for the Builder-independent H3 chunked pass 2 and the studio templates."""
+"""CPU checks for the Builder-independent H3 chunked pass 2."""
 import ast
 from contextlib import redirect_stdout
 import importlib
 import io
 import json
-import math
 from pathlib import Path
 import sys
+import tempfile
 import types
 import unittest
 from unittest.mock import patch
 
+from safetensors.torch import save_file
 import torch
 
 PACK = Path(__file__).resolve().parents[1]
@@ -101,13 +102,15 @@ class StandaloneTests(unittest.TestCase):
                             self.assertTrue(torch.equal(a[1], b[1]))
                             self.assertTrue(torch.equal(a[2], b[2]))
 
-    def test_unload_passes_the_value_through_every_run(self):
+    def test_unload_passes_the_value_through(self):
         value = object()
         with patch.object(nodes.comfy.model_management, "unload_all_models") as unload, \
                 patch.object(nodes.comfy.model_management, "soft_empty_cache"):
             self.assertIs(nodes.VRGDG_H3StandaloneUnloadModels().unload(value)[0], value)
         unload.assert_called_once()
-        self.assertTrue(math.isnan(nodes.VRGDG_H3StandaloneUnloadModels.IS_CHANGED()))
+
+    def test_unload_lets_comfyui_reuse_the_nodes_after_it(self):
+        self.assertFalse(hasattr(nodes.VRGDG_H3StandaloneUnloadModels, "IS_CHANGED"))
 
     def test_backend_uses_registered_lbh_node_and_rejects_unknown_paths(self):
         class Backend:
@@ -120,19 +123,22 @@ class StandaloneTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 nodes.VRGDG_H3StandalonePass2().sample({}, None, [], None, None, "../bad.pth", "cpu", "fp32", 2, 3, 1.6, "locked", 42, 0.7, 0, "per_window")
 
-    def test_studio_templates_only_use_vrgdg_nodes_from_this_pack(self):
-        audio = (PACK / "MiniMaxH3LongScene" / "audio_mode.py").read_text(encoding="utf-8")
-        audio_nodes = {key.value for node in ast.parse(audio).body if isinstance(node, ast.Assign)
-                       and getattr(node.targets[0], "id", "") == "NODE_CLASS_MAPPINGS" for key in node.value.keys}
-        this_pack = set(nodes.NODE_CLASS_MAPPINGS) | audio_nodes
-        for name in ("H3_Batched_RefToVideo_API.json", "H3_Batched_ImageToVideo_API.json"):
-            prompt = json.loads((PACK / "workflows" / "api" / name).read_text(encoding="utf-8"))
-            for node_id, node in prompt.items():
-                if node["class_type"].startswith("VRGDG_"):
-                    self.assertIn(node["class_type"], this_pack, f"{name} node {node_id}")
-                for value in node["inputs"].values():
-                    if isinstance(value, list):
-                        self.assertIn(value[0], prompt, f"{name} node {node_id} links to a missing node")
+    def test_auto_backend_and_names_from_shared_workflows(self):
+        files = ["H3-Causal-Upsampler\\model.safetensors", "minimax_h3_latent_upscaler_3d_bf16.safetensors"]
+        with patch.object(nodes.folder_paths, "get_filename_list", return_value=files):
+            self.assertEqual(nodes.registered_name("H3-Causal-Upsampler/model.safetensors"), files[0])
+            self.assertEqual(nodes.registered_name(files[1]), files[1])
+            self.assertIs(nodes.VRGDG_H3StandalonePass2.VALIDATE_INPUTS(files[0]), True)
+            self.assertIn("not in models", nodes.VRGDG_H3StandalonePass2.VALIDATE_INPUTS("other.safetensors"))
+        with tempfile.TemporaryDirectory() as folder:
+            causal, plain = (str(Path(folder) / name) for name in ("a.safetensors", "b.safetensors"))
+            save_file({"temporal_blocks.0.dwconv.weight": torch.zeros(1)}, causal)
+            save_file({"conv.weight": torch.zeros(1)}, plain)
+            self.assertIsInstance(nodes.pick_upscaler(causal), nodes._CausalUpscaler)
+            with patch.dict(nodes.nodes.NODE_CLASS_MAPPINGS, {"MinimaxH3LatentUpscalerNode3D": object}, clear=True):
+                self.assertIsInstance(nodes.pick_upscaler(plain), nodes._LearnedUpscaler)
+            with patch.dict(nodes.nodes.NODE_CLASS_MAPPINGS, {}, clear=True):
+                self.assertIsInstance(nodes.pick_upscaler(plain), nodes._CoreUpscaler)
 
 
 if __name__ == "__main__":

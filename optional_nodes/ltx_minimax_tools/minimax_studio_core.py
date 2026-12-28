@@ -69,12 +69,10 @@ ADVANCED_FIELDS = {key: (node, name) for _, fields in ADVANCED for key, _, node,
 
 CUSTOM_NODES = (
     {"name": "ComfyUI (latest)", "url": "https://github.com/comfyanonymous/ComfyUI",
-     "nodes": ("MiniMaxH3ImageToVideo", "MiniMaxH3ReferenceToVideo", "MiniMaxH3SigmaShift", "ComfyMathExpression")},
+     "nodes": ("MiniMaxH3ImageToVideo", "MiniMaxH3ReferenceToVideo", "MiniMaxH3SigmaShift", "ComfyMathExpression",
+               "MiniMaxH3LatentUpscaleWithModel")},
     {"name": "ComfyUI-KJNodes", "url": "https://github.com/kijai/ComfyUI-KJNodes", "nodes": ("DiffusionModelLoaderKJ",)},
     {"name": "ComfyUI-VideoHelperSuite", "url": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite", "nodes": ("VHS_VideoCombine",)},
-    # VRGDG_H3StandalonePass2 calls this node; the pack's Aug 28 update renamed it to MinimaxH3LatentUpscaler3D.
-    {"name": "Comfyui_Minimax_h3_latent_Upscaler", "url": "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
-     "nodes": ("MinimaxH3LatentUpscalerNode3D",), "renamed_to": "MinimaxH3LatentUpscaler3D"},
 )
 
 _HF = "https://huggingface.co/"
@@ -220,8 +218,6 @@ def requirements() -> dict:
     for pack in CUSTOM_NODES:
         item = {"name": pack["name"], "url": pack["url"],
                 "installed": all(name in nodes.NODE_CLASS_MAPPINGS for name in pack["nodes"])}
-        if not item["installed"] and pack.get("renamed_to") in nodes.NODE_CLASS_MAPPINGS:
-            item["note"] = "Your version renamed the node VRGDG H3 Standalone Pass 2 calls; it needs the version from before Aug 28, 2026."
         custom_nodes.append(item)
     installed = {folder: set(files) for folder, files in model_choices().items()}
     models = {}
