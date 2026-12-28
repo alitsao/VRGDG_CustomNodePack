@@ -9,6 +9,7 @@ _MODULES = (
     ".VRGDG_StandaloneVideoEnhancerNodes",
     ".VRGDG_ImagePasteBack",
     ".VRGDG_H3FacePassNodes",
+    ".VRGDG_H3FaceMatchNodes",
 )
 
 NODE_CLASS_MAPPINGS = {}

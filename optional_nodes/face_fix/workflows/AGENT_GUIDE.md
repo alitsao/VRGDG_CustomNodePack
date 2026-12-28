@@ -1,6 +1,6 @@
 # Face Fix H3 workflows and API
 
-> Making a new MiniMax H3 scene from pictures, a song and a prompt? Use [2 Pass + Face Fix HQ](VRGDG_H3_2Pass_FaceFix_HQ.json) or [LowVRAM](VRGDG_H3_2Pass_FaceFix_LowVRAM.json). Their notes explain everything. This page is about repairing videos you already have.
+> Making a new MiniMax H3 scene from pictures, a song and a prompt? Use [2 Pass + Face Fix HQ](VRGDG_H3_2Pass_FaceFix_HQ.json) or [LowVRAM](VRGDG_H3_2Pass_FaceFix_LowVRAM.json). More than one person in the video? Use [HQ, several people](VRGDG_H3_2Pass_FaceFix_HQ_MultiPerson.json) or [LowVRAM, several people](VRGDG_H3_2Pass_FaceFix_LowVRAM_MultiPerson.json): they fix only the person in PICTURE 1. Their notes explain everything. This page is about repairing videos you already have.
 
 Use **Easy** for short clips and guide review. Use **Long** for automatic batching with one final video. Both use a single reference portrait, H3 Image guides and LTX 2.5. Only the LTX render is composited over the tracked face.
 

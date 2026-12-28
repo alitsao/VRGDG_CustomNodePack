@@ -360,11 +360,12 @@ def _ramp(size, low, high, part=.16):
     return a * a * (3 - 2 * a)
 
 
-def paste_faces(plan, normal, faces, net, out, skip=(), report=None):
+def paste_faces(plan, normal, faces, net, out, skip=(), report=None, keep=None, sharpen=None):
     """Write the repaired frames into ``out``. Only the person inside the square is replaced; the rest stays untouched.
 
     ``normal`` may be larger than pass 1 and cropped in the middle (1280x704 -> 1920x1056 -> 1920x1080).
-    Returns the before / after picture of the middle of every repaired shot, or None.
+    ``keep(plan, i)`` gives a square mask of what may be replaced in frame i, ``sharpen`` the extra fine detail per shot number.
+    Both are only for videos with several people. Returns the before / after picture of the middle of every repaired shot, or None.
     """
     count, height, width = normal.shape[:3]
     if not count == len(faces) == plan["frames"]:
@@ -394,7 +395,7 @@ def paste_faces(plan, normal, faces, net, out, skip=(), report=None):
         padded = np.concatenate([masks[:1], masks, masks[-1:]])
         masks = (padded[:-2] + padded[1:-1] + padded[2:]) / 3
 
-        def paste(i, masks=masks, middle=(a + z) // 2):
+        def paste(i, masks=masks, middle=(a + z) // 2, extra=(sharpen or {}).get(number, 0)):
             x, y, s = plan["boxes"][i]
             side, x0, y0 = s * k, x * k + left, y * k + top
             r = side / size
@@ -416,6 +417,10 @@ def paste_faces(plan, normal, faces, net, out, skip=(), report=None):
             colour = cv2.resize(np.dstack([cv2.GaussianBlur(gap[..., c] * weight, (0, 0), blur) / total for c in range(3)]), (w, h))
             person = np.maximum((masks[i - a] > .35).astype(np.float32), oval * (cv2.dilate(masks[i - a], disc) > .2))
             person = np.clip(cv2.resize(cv2.GaussianBlur(cv2.dilate(person, disc), (0, 0), 3.2), (size, size)), 0, 1)
+            if keep:
+                person = person * cv2.resize(keep(plan, i), (size, size))
+            if extra:
+                face = face + (face - cv2.GaussianBlur(face, (0, 0), 1.3)) * extra
             amount = cv2.warpAffine(square * person, m, (w, h))[..., None]
             new = np.clip(old + (face - old + np.clip(colour, -12, 12)) * amount, 0, 255) / 255
             out[i, ya:yb, xa:xb, :3] = new

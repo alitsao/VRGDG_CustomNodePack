@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add two 2 Pass + Face Fix workflows for videos with more than one person, [HQ](optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_HQ_MultiPerson.json) and [LowVRAM](optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_LowVRAM_MultiPerson.json). They find the person in your pictures and fix only that face. The one-person workflows are unchanged.
+- Add the nodes behind them (`face_fix/VRGDG_H3FaceMatchNodes.py`): find this person, write the close-up prompt when several people speak or sing, and paste only this person. The first run downloads the SFace face recognition model (39 MB, Apache 2.0). No new Python packages.
 - Add two MiniMax H3 2 Pass + Face Fix workflows, [HQ](optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_HQ.json) and [LowVRAM](optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_LowVRAM.json). One run saves the normal video and a second one with every face refined up close. They work without the Video Builder.
 - Add a [Face Fix page](optional_nodes/face_fix/README.md) with side by side demo videos.
 - Add the H3 Face Pass nodes (`face_fix/VRGDG_H3FacePassNodes.py`): find the face in every shot, write the close-up prompt, encode the face squares, paste the refined faces, and resize to the final size.
