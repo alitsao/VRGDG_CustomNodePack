@@ -125,6 +125,14 @@ The workflows for several people look for **one person you choose**, and leave e
 
 It fixes one person per run. The first run downloads a small face recognition model by itself ([SFace](https://huggingface.co/opencv/face_recognition_sface), 39 MB, Apache 2.0). It runs on your own PC, and nothing is uploaded.
 
+### If you use a one-person workflow anyway
+
+**The one-person HQ and LowVRAM workflows follow one face at a time.** They don’t automatically pick the person closest to the camera or the largest face in the frame. For each shot, the tracker favors faces it detects confidently and can follow without sudden jumps in position or size.
+
+A background face can win, especially if the main character turns away or leaves the frame. The tracker can switch people, even within a shot. The character sheet and close-ups guide how H3 redraws the face. They don’t tell the tracker who to follow.
+
+Check the **yellow box** in the `check_picture` preview. It shows five moments from each shot. If the box follows the wrong person, add that shot number to `skip_shots` and run again to keep the NORMAL version for that shot. `force_shots` can enable a repair, but it can’t select a person.
+
 ## When to use the normal version
 
 The face fix can go wrong when:
@@ -135,7 +143,7 @@ The face fix can go wrong when:
 
 **Swap those shots in your video editor.** Put the NORMAL video over the FACE FIX video for that shot. The shot list in the workflow gives you the time of every shot. You can also type the shot number in `skip_shots` and press Run again.
 
-The one-person workflows follow one face per shot and can't choose who it is. For scenes with more people, use the [workflows for several people](#videos-with-more-than-one-person). Near faces can come out a little softer than in the normal version.
+The one-person workflows can't choose who gets fixed. For scenes with more people, use the [workflows for several people](#videos-with-more-than-one-person). Faces close to the camera can look a little softer than in the normal version.
 
 ## Repair a video you already have
 
