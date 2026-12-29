@@ -1,0 +1,4 @@
+interface:
+  display_name: "VRGDG Auto Ref to Video"
+  short_description: "Create H3 music videos from references without a start frame"
+  default_prompt: "Use $vrgdg-auto-ref-music-video to create an original H3 music video using only ordered reference images and locked song audio."

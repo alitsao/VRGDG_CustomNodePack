@@ -1,0 +1,19 @@
+{
+  "scenes": [
+    [
+      0,
+      8,
+      "Opening performance"
+    ],
+    [
+      8,
+      16,
+      "Verse continues"
+    ],
+    [
+      16,
+      24,
+      "Chorus"
+    ]
+  ]
+}

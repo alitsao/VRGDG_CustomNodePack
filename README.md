@@ -90,6 +90,10 @@ Scripts for finished videos that run outside the ComfyUI canvas. They are not no
 
 - [90s Vibe FX](optional_nodes/PostProcessScripts/README.md) gives any video a 90s music video film look. Drag a video onto it, run it from a terminal, or let an AI agent run it with the included skill.
 
+## Claude skills for music videos
+
+The [skills](skills/README.md) folder has 11 Claude skills for making music videos, short films, start frames and band character sheets. They are not nodes. Copy the skill folders you want, plus any companion skills they need, into your Claude skills directory. The [setup guide](skills/skills-guide.html) lists what each one does and the models and tools it needs. Download it and open it in a browser.
+
 ## Models and additional setup
 
 Each tool has its own model and runtime requirements. Generation model weights are separate downloads; the pack includes the bundled face-detection assets.
