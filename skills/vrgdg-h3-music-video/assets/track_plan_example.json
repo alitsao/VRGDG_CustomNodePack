@@ -1,0 +1,30 @@
+{
+  "intro_seconds": 8,
+  "outro_seconds": 2,
+  "intro": [
+    {
+      "file": "audio/sfx/station_ambience.mp3",
+      "at": 0,
+      "lufs": -28,
+      "fade_in": 0.1,
+      "fade_out": 1
+    },
+    {
+      "file": "audio/voice/intro_guide.mp3",
+      "at": 1,
+      "lufs": -16
+    }
+  ],
+  "outro": [
+    {
+      "file": "audio/sfx/signal_bell.mp3",
+      "at": 0,
+      "lufs": -18,
+      "trim": [
+        0,
+        2
+      ],
+      "fade_out": 0.2
+    }
+  ]
+}

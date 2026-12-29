@@ -1,0 +1,20 @@
+{
+ "project": "<Song or film title>",
+ "refs_dir": "<folder with the character sheets>",
+ "out_folder": "<Song or film title> frames",
+ "settings": {"seed_base": 1000000},
+ "blocks": {
+  "LIGHT": "<locked light sentence(s), approved on frame 1> ",
+  "STYLE": "<locked photographic / film style sentence, approved on frame 1> ",
+  "PLACE_A": "The setting is <location A in words>. The people are part of the place, lit by its light. ",
+  "LEAD": "<hair, face, makeup and wardrobe of the lead, from the sheet> "
+ },
+ "frames": {
+  "101": {
+   "note": "scene 1, version 1: <one line on the idea>",
+   "refs": ["<lead sheet file name>"],
+   "prompt": "Picture 1 is the character sheet of <the lead>: <what its panels show>. She is the only person in the image. {PLACE_A}<camera and composition>. <pose, gaze, expression, hands>. {LEAD}Keep her face, hair and outfit exactly as in Picture 1. {LIGHT}<this frame's light source and direction>. {STYLE}"
+  }
+ },
+ "approved": {}
+}

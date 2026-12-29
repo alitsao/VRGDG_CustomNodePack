@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__: pick start frames</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17181b;color:#eceae6;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#17181bf2;border-bottom:1px solid #34363c;padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0 12px 0 0}#count{color:#b4b1aa;margin-right:auto}
+button{font:inherit;color:inherit;background:#2a2c31;border:1px solid #484b53;border-radius:6px;padding:8px 14px;cursor:pointer}button:hover{background:#363940}
+button:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#save{background:#f2b94b;color:#1b1608;border-color:#f2b94b;font-weight:600}
+nav{width:100%;display:flex;gap:6px;flex-wrap:wrap}nav a{color:#b4b1aa;text-decoration:none;border:1px solid #484b53;border-radius:5px;padding:2px 9px;font-size:14px}nav a.done{background:#f2b94b;color:#1b1608;border-color:#f2b94b}
+main{padding:8px 24px 80px;max-width:2000px;margin:auto}section{padding:28px 0;border-bottom:1px solid #34363c;scroll-margin-top:110px}
+h2{margin:0;font-size:24px}h2 small{font-size:15px;font-weight:400;color:#b4b1aa;margin-left:10px}
+.lyric{margin:6px 0 16px;font-size:20px}.lyric.none{color:#b4b1aa;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.card{border:3px solid transparent;border-radius:8px;background:#222429;overflow:hidden;position:relative}
+.card.on{border-color:#f2b94b}.pick{display:block;width:100%;padding:0;border:0;border-radius:0;text-align:left;background:none}
+.pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.cap{display:flex;gap:8px;padding:9px 12px}.cap b{color:#f2b94b}
+.big{position:absolute;top:8px;right:8px;background:#000b;padding:4px 10px;font-size:14px}
+.foot{display:flex;gap:12px;margin-top:14px;align-items:stretch;flex-wrap:wrap}.none-btn.on{background:#b8483c;border-color:#b8483c}
+textarea{flex:1;min-width:260px;height:44px;resize:vertical;font:inherit;color:inherit;background:#222429;border:1px solid #484b53;border-radius:6px;padding:9px 12px}textarea::placeholder{color:#a09d96}
+dialog{border:0;padding:0;background:#000;color:#eee;width:100vw;height:100vh;max-width:none;max-height:none}dialog[open]{display:flex;flex-direction:column}
+dialog img{flex:1;min-height:0;width:100%;object-fit:contain}.bar{display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}.bar span{margin-right:auto}
+</style></head><body>
+<header><h1>__TITLE__ start frames</h1><span id="count"></span><button id="copy">Copy JSON</button><button id="save">Save JSON</button><nav></nav></header><main></main>
+<dialog><img alt=""><div class="bar"><span></span><button id="prev">Previous</button><button id="next">Next</button><button id="choose">Pick this one</button><button id="close">Close</button></div></dialog>
+<script>
+const DATA=__DATA__,KEY="__KEY__";let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $=(s,r=document)=>r.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const S=n=>st[n]||(st[n]={pick:null,note:""}),tm=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function store(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}paint()}
+function choose(n,v){S(n).pick=S(n).pick===v?null:v;store()}
+for(const d of DATA){
+ const a=el("a","",d.scene);a.href="#s"+d.scene;a.id="n"+d.scene;$("nav").append(a);
+ const s=el("section");s.id="s"+d.scene;const h=el("h2","","Scene "+d.scene);h.append(el("small","",`${d.room}, ${tm(d.start)} to ${tm(d.end)}`));s.append(h);
+ const l=el("div","lyric"+(d.lines.length?"":" none"));if(d.lines.length)d.lines.forEach(x=>l.append(el("div","",x)));else l.textContent="Music only, no singing";s.append(l);
+ const g=el("div","grid");d.opts.forEach((o,i)=>{const c=el("div","card");c.dataset.n=o.n;const b=el("button","pick");b.onclick=()=>choose(d.scene,o.n);
+  const im=el("img");im.src=o.thumb;im.alt=o.cap;im.loading="lazy";const cp=el("div","cap");cp.append(el("b","",o.n),el("span","",o.cap));b.append(im,cp);
+  const z=el("button","big","Full size");z.onclick=()=>show(d,i);c.append(b,z);g.append(c)});s.append(g);
+ const f=el("div","foot"),nb=el("button","none-btn","None of these");nb.onclick=()=>choose(d.scene,"none");const t=el("textarea");t.placeholder="Notes for this scene (optional)";t.setAttribute("aria-label","Notes for scene "+d.scene);t.value=S(d.scene).note;t.oninput=()=>{S(d.scene).note=t.value;store()};
+ f.append(nb,t);s.append(f);$("main").append(s)}
+function paint(){let c=0;for(const d of DATA){const p=S(d.scene).pick,s=$("#s"+d.scene);if(p!=null)c++;$("#n"+d.scene).classList.toggle("done",p!=null);
+ s.querySelectorAll(".card").forEach(x=>{const on=+x.dataset.n===p;x.classList.toggle("on",on);$(".pick",x).setAttribute("aria-pressed",on)});$(".none-btn",s).classList.toggle("on",p==="none")}
+ $("#count").textContent=`${c} of ${DATA.length} scenes picked`;if(cur)label()}
+let cur=null;const D=$("dialog");
+function show(d,i){cur=[d,(i+d.opts.length)%d.opts.length];$("img",D).src=d.opts[cur[1]].full;label();if(!D.open)D.showModal()}
+function label(){const[d,i]=cur,o=d.opts[i];$(".bar span").textContent=`Scene ${d.scene}, number ${o.n}: ${o.cap}`;$("#choose").textContent=S(d.scene).pick===o.n?"Picked":"Pick this one"}
+$("#prev").onclick=()=>show(cur[0],cur[1]-1);$("#next").onclick=()=>show(cur[0],cur[1]+1);$("#close").onclick=()=>D.close();
+$("#choose").onclick=()=>{S(cur[0].scene).pick=cur[0].opts[cur[1]].n;store()};D.onkeydown=e=>{if(e.key==="ArrowLeft")$("#prev").click();if(e.key==="ArrowRight")$("#next").click()};
+function out(){return JSON.stringify({project:"__TITLE__",type:"start-frame-picks",saved:new Date().toISOString(),scenes:DATA.map(d=>{const r=S(d.scene),o=d.opts.find(x=>x.n===r.pick);return{scene:d.scene,pick:r.pick,frame_id:o?o.id:null,shows:o?o.cap:null,file:o?o.full:null,note:r.note.trim()}})},null,1)}
+$("#save").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([out()],{type:"application/json"}));a.download="__FILE__";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$("#copy").onclick=async()=>{const b=$("#copy");try{await navigator.clipboard.writeText(out());b.textContent="Copied"}catch(e){b.textContent="Copy failed, use Save JSON"}setTimeout(()=>b.textContent="Copy JSON",2000)};
+paint();
+</script></body></html>

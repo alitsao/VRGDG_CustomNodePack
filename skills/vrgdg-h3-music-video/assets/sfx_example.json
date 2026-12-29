@@ -1,0 +1,12 @@
+[
+  {
+    "key": "station_ambience",
+    "seconds": 8,
+    "text": "Quiet railway platform at dawn, with distant rails humming in a light breeze. Ambience only."
+  },
+  {
+    "key": "signal_bell",
+    "seconds": 2,
+    "text": "A single brass signal bell rings and decays. Sound effect only."
+  }
+]

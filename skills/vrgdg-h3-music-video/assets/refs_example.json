@@ -1,0 +1,53 @@
+{
+  "subjects": [
+    {
+      "id": "singer",
+      "name": "Singer",
+      "reference_type": "character",
+      "image": "source/subjects/singer.png",
+      "description": "<Describe the singer reference>"
+    },
+    {
+      "id": "drummer",
+      "name": "Drummer (stage, with drums)",
+      "reference_type": "character",
+      "image": "source/subjects/drummer.png",
+      "description": "<Describe the drummer (stage, with drums) reference>"
+    },
+    {
+      "id": "drummer_off",
+      "name": "Drummer (off stage)",
+      "reference_type": "character",
+      "image": "source/subjects/drummer_off.png",
+      "description": "<Describe the drummer (off stage) reference>"
+    },
+    {
+      "id": "guitarist_nojacket",
+      "name": "Guitarist (no jacket)",
+      "reference_type": "character",
+      "image": "source/subjects/guitarist_nojacket.png",
+      "description": "<Describe the guitarist (no jacket) reference>"
+    },
+    {
+      "id": "studded_jacket",
+      "name": "Studded leather jacket",
+      "reference_type": "outfit",
+      "image": "source/subjects/studded_jacket.png",
+      "description": "<Describe the studded leather jacket reference>"
+    }
+  ],
+  "locations": [
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "image": "source/locations/kitchen.png",
+      "description": "<Describe the kitchen reference>"
+    },
+    {
+      "id": "stage",
+      "name": "Club stage",
+      "image": "source/locations/stage.png",
+      "description": "<Describe the club stage reference>"
+    }
+  ]
+}

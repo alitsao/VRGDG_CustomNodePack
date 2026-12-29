@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude music video skills · Setup and examples</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f3;
+      --surface: #fffefa;
+      --ink: #24232b;
+      --muted: #575563;
+      --line: #dedbe4;
+      --accent: #4f3b8b;
+      --tint: #efebfa;
+      --green: #233e34;
+      font-family: system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; }
+    main, .masthead-inner { width: min(1440px, calc(100% - 48px)); margin: 0 auto; }
+    .masthead { background: #252135; color: #fffdfc; border-bottom: 4px solid #cbbbf4; }
+    .masthead-inner { padding: clamp(2rem, 5vw, 4.2rem) 0 2.2rem; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { font-family: Georgia, serif; font-size: clamp(2.25rem, 5.5vw, 4.25rem); font-weight: 500; letter-spacing: -.035em; margin: 0 0 .55rem; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 .7rem; letter-spacing: -.025em; }
+    h3 { font-size: 1.07rem; margin: 0 0 .45rem; }
+    .masthead p { color: #e8e1f4; margin: 0; max-width: 56rem; font-size: 1.08rem; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.45rem; }
+    a { color: var(--accent); text-underline-offset: .19em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .masthead a { color: #e9dcff; }
+    :focus-visible { outline: 3px solid #8c65e4; outline-offset: 3px; }
+    main { padding: 1.75rem 0 3rem; }
+    section + section { margin-top: 2.65rem; }
+    p { margin: 0 0 .7rem; }
+    p:last-child { margin-bottom: 0; }
+    .song { background: var(--tint); border: 1px solid #dcd2f2; border-left: 4px solid #7955bb; border-radius: .7rem; padding: 1.2rem 1.35rem; }
+    .song > p { max-width: 66rem; }
+    .song-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0; }
+    .song-model { background: var(--surface); border: 1px solid #ded4ef; border-radius: .5rem; padding: .85rem; }
+    .song-model p { font-size: .92rem; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .89em; overflow-wrap: anywhere; }
+    .note, .source { color: var(--muted); font-size: .91rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; align-items: center; margin: .95rem 0; }
+    .filters[hidden], tr[hidden], #no-results[hidden] { display: none; }
+    .search-label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 650; }
+    input[type="search"] { padding: .52rem .7rem; width: min(19rem, 68vw); background: white; font: inherit; border: 1px solid #aaa3b3; border-radius: .35rem; }
+    input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--accent); margin: 0; }
+    .check-label { display: flex; align-items: center; gap: .5rem; }
+    output { color: var(--muted); font-size: .93rem; }
+    .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+    thead { background: #eeeaf6; color: #352950; }
+    thead th { font-size: .85rem; padding: .74rem .9rem; }
+    tbody th, td { border-top: 1px solid var(--line); padding: .95rem .9rem; vertical-align: top; }
+    tbody td { font-size: .93rem; }
+    tbody tr:nth-child(even) { background: #f9f8fc; }
+    th[scope="row"] { font-size: .98rem; }
+    .skill-name { display: block; line-height: 1.25; margin-bottom: .25rem; }
+    .skill-id { display: block; color: var(--muted); font-size: .74rem; font-weight: 450; }
+    .example { color: #514367; font-size: .9em; }
+    .yes { color: var(--green); font-weight: 700; }
+    #no-results { padding: 1rem; margin: 0; }
+    .setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .setup-card { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; padding: 1.1rem; }
+    .setup-card ul { padding-left: 1.3rem; margin: .5rem 0 .65rem; }
+    .setup-card li + li { margin-top: .35rem; }
+    .install { margin-top: 1rem; border-top: 1px solid var(--line); padding: 1rem 0 0; }
+    @media (max-width: 740px) {
+      main, .masthead-inner { width: calc(100% - 28px); }
+      .song-models, .setup-grid { grid-template-columns: 1fr; }
+      .table-wrap { border: 0; background: transparent; overflow: visible; }
+      table, tbody, tr, th[scope="row"], td { display: block; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      tbody tr { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; margin: 0 0 .75rem; }
+      tbody th, td { padding: .65rem .9rem; }
+      tbody th { border-top: 0; }
+      td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .76rem; font-weight: 700; margin-bottom: .18rem; }
+    }
+    @media print {
+      .masthead { background: white; color: black; border: 0; }
+      .masthead p, .masthead a { color: black; }
+      .masthead-inner { padding: 0 0 .7rem; }
+      .masthead nav, .filters, #no-results { display: none; }
+      main, .masthead-inner { width: 100%; }
+      tr[hidden] { display: table-row; }
+      tr { break-inside: avoid; }
+      a { color: black; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>Claude music video skills</h1>
+      <p>What each skill does, an example of what to ask, and the models, nodes and tools to have ready.</p>
+      <nav aria-label="Guide sections">
+        <a href="#make-a-song">Make a song first</a>
+        <a href="#skills">Compare skills</a>
+        <a href="#setup">Model and node setup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="song" id="make-a-song" aria-labelledby="song-title">
+      <h2 id="song-title">Make a song first</h2>
+      <p>In current ComfyUI, open the template browser and search for <strong>YuE2</strong> or <strong>ACE</strong>. These native music templates use built-in nodes, so the model files are the only extra downloads for making the song. Generate a track, then export the take you want to use in the video.</p>
+      <div class="song-models">
+        <div class="song-model">
+          <h3>YuE2</h3>
+          <p>The native text-to-music template uses <code>yue2_3b_int8_convrot.safetensors</code> in <code>models/checkpoints</code>. <a href="https://huggingface.co/Comfy-Org/YuE2">YuE2 model files</a></p>
+        </div>
+        <div class="song-model">
+          <h3>ACE Music V1 Flash</h3>
+          <p>The native Flash template uses <code>ace_music_v1_flash_int8_convrot.safetensors</code> in <code>models/checkpoints</code>. <a href="https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash">ACE Music Flash model files</a></p>
+        </div>
+        <div class="song-model">
+          <h3>ACE-Step 1.5</h3>
+          <p>Pick an ACE-Step 1.5 template and use its listed checkpoint or component files. The files differ by variant. <a href="https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5">ACE-Step 1.5 setup</a></p>
+        </div>
+      </div>
+      <p class="note">The exported audio can serve as the supplied song for any music-video skill that accepts one. The three workflows marked <strong>YuE2 automation</strong> can also generate the track inside their own pipeline using the VRGDG YuE2 helper. That is a separate route from running the native ComfyUI template. <a href="https://docs.comfy.org/changelog">ComfyUI release notes</a></p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Compare the 11 skills</h2>
+      <div class="filters" id="filters" hidden>
+        <label class="search-label" for="query">Find a skill <input id="query" type="search" placeholder="e.g. start frames, Whisper"></label>
+        <label class="check-label"><input id="auto-song" type="checkbox"> Generates the song in the skill</label>
+        <output id="count" aria-live="polite">11 skills</output>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Claude music video skill examples and setup requirements">
+          <colgroup><col style="width: 17%"><col style="width: 27%"><col style="width: 35%"><col style="width: 21%"></colgroup>
+          <thead>
+            <tr><th scope="col">Skill</th><th scope="col">What it does and an example</th><th scope="col">Models, nodes and tools</th><th scope="col">If you don’t have a song</th></tr>
+          </thead>
+          <tbody>
+            <tr data-auto-song="true">
+              <th scope="row"><span class="skill-name">Auto Music Video</span><code class="skill-id">vrgdg-auto-music-video</code></th>
+              <td data-label="What it does and an example"><p>Makes a complete Builder music video from a brief or existing song. Generates start frames, then renders with Image to Video + Ref Images.</p><p class="example">“Make a music video about the last train home. Show me the start frames first.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> with the Singularity Ref2VA preset, <a href="#image-stack">H3 Image stack</a>, Demucs <code>htdemucs_ft</code>, ElevenLabs Scribe and Forced Alignment for the usual sung workflow, Python and FFmpeg.</p><p>Keep Builder API, H3 Start Frames, H3 Image + Ref Video and H3 Film alongside it for the helpers it calls.</p></td>
+              <td data-label="If you don’t have a song"><p><span class="yes">YuE2 automation.</span> Generate a track through the <a href="#automated-yue2">VRGDG YuE2 helper</a>, or import a track made with a native music template.</p></td>
+            </tr>
+            <tr data-auto-song="true">
+              <th scope="row"><span class="skill-name">Auto Ref Music Video</span><code class="skill-id">vrgdg-auto-ref-music-video</code></th>
+              <td data-label="What it does and an example"><p>Makes a complete music video in plain Ref2V. H3 generates each opening from the prompt and reusable reference cards.</p><p class="example">“Make this as plain Ref2V. Use the same band sheets across the performance.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> with the Singularity Ref2VA preset, VRGDG Builder API companion, Python and FFmpeg. Use supplied stems or Demucs <code>htdemucs_ft</code>. The bundled sung workflow uses ElevenLabs for alignment.</p><p>For new cards, use H3 Image with the Start Frames helper or another image generator. Supplied cards can go straight into the plan.</p></td>
+              <td data-label="If you don’t have a song"><p><span class="yes">YuE2 automation.</span> It calls the H3 Film music helper. An exported native YuE2 or ACE track works as the supplied master.</p></td>
+            </tr>
+            <tr data-auto-song="true">
+              <th scope="row"><span class="skill-name">Surprise Music Video</span><code class="skill-id">vrgdg-surprise-music-video</code></th>
+              <td data-label="What it does and an example"><p>Invents a concept, makes candid start frames and shows fast two-step drafts. Its own ComfyUI graphs drive Image to Video + Ref Images.</p><p class="example">“Surprise me with an intimate handheld music video. Let me approve the drafts.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> with Singularity Ref2VA v1.3, PiH3 two-step LoRA for drafts, Self-Refining Sampler+ for production pass 1, Turbo Ref2V LoRA and learned latent upscaler for pass 2.</p><p><a href="#image-stack">H3 Image stack</a>, Demucs, ElevenLabs for timed vocals, FFmpeg and FFprobe, and Python with NumPy and librosa for audio analysis. The graphs call VRGDG nodes directly.</p></td>
+              <td data-label="If you don’t have a song"><p><span class="yes">YuE2 automation.</span> Generate through the VRGDG YuE2 helper, or import audio exported by a native ComfyUI music template.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">H3 Image + Ref Video</span><code class="skill-id">vrgdg-h3-image-ref-video</code></th>
+              <td data-label="What it does and an example"><p>Turns a production folder into a music video. Makes approved first frames and uses character sheets to preserve identity across camera angles.</p><p class="example">“Use my song, lyric file and character sheets. Make the first frames, then render drafts.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> in Image to Video + Ref Images mode and <a href="#image-stack">H3 Image stack</a>. The documented preset calls for Singularity Ref2VA, an Open Regenerate 2K refiner LoRA, and the selected H3 Image DMAD and enhancer LoRAs.</p><p>Song, lyrics, vocal stem, character refs, ElevenLabs for Scribe and Forced Alignment, Python and FFmpeg.</p></td>
+              <td data-label="If you don’t have a song"><p>Make the track first in a native music template or another music generator. Export the song and prepare its vocal stem and lyrics.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">H3 Music Video</span><code class="skill-id">vrgdg-h3-music-video</code></th>
+              <td data-label="What it does and an example"><p>Directs a story-driven video around an existing song. Builds lyric-timed shots, reviews takes, splices replacements and exports a final edit.</p><p class="example">“Build a story around this finished song and alternate it with performance.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> for the selected Builder preset, plus song, lyrics and visual references. Use supplied stems or local Demucs and SoundFile. The bundled timing path uses ElevenLabs Scribe. Its optional speech and sound effects also use ElevenLabs.</p><p>Python, FFmpeg and FFprobe for preparation and checks.</p></td>
+              <td data-label="If you don’t have a song"><p>Make and export a track first. This workflow builds from the finished audio and lyrics.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">Band Music Video</span><code class="skill-id">vrgdg-band-music-video</code></th>
+              <td data-label="What it does and an example"><p>Alternates full-band performance with the lead singer’s story. Uses stems to feature the right instrument at the right time.</p><p class="example">“Show the full band on choruses and follow the singer through the venue in verses.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> in Ref2V mode, song, lyrics and stems or Demucs. Use ElevenLabs Scribe or the bundled local Builder path with Stable-ts and Whisper large-v3.</p><p>Bring reference art or use the Builder’s Krea 2 image workflow if available. RIFE and its model are optional for repeated-frame repair. Uses Python, FFmpeg and FFprobe.</p></td>
+              <td data-label="If you don’t have a song"><p>Generate and export the song first. Provide stems when you have them, especially the lead vocal and featured instruments.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">Code Music Video</span><code class="skill-id">code-music-video</code></th>
+              <td data-label="What it does and an example"><p>Makes beat-synced animation, lyric videos and visualizers with JavaScript canvas, then exports an MP4.</p><p class="example">“Turn this track into a pixel-art arcade lyric video.”</p></td>
+              <td data-label="Models, nodes and tools"><p>Node.js compatible with Playwright, Playwright with Chromium or Chrome, FFmpeg, and Python with librosa, Stable-ts, NumPy and Pillow. The audio analysis defaults to Whisper large-v3.</p><p>ComfyUI and VRGDG are only used if you choose the optional Demucs split or Builder-generated stills. <a href="https://playwright.dev/docs/browsers">Playwright browser setup</a></p></td>
+              <td data-label="If you don’t have a song"><p>Export a track from a native music template or another music generator, then give the skill the audio file.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">Full Band Character Generator</span><code class="skill-id">full-band-character-generator</code></th>
+              <td data-label="What it does and an example"><p>Designs distinct performers and generates a separate three-view reference sheet for each band member.</p><p class="example">“Design a four-piece post-punk band and generate one sheet per member.”</p></td>
+              <td data-label="Models, nodes and tools"><p>An image-generation tool available to your agent. Use its image-editing capability when preserving a supplied identity. The skill can run without local ComfyUI. An H3 video model is only needed for a later video workflow.</p></td>
+              <td data-label="If you don’t have a song"><p>A genre, lyrics or a creative brief is enough to design the band.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">H3 Start Frames</span><code class="skill-id">vrgdg-h3-start-frames</code></th>
+              <td data-label="What it does and an example"><p>Generates alternative opening stills per scene, makes contact sheets and lets you approve a frame before animation.</p><p class="example">“Give me three opening frames for scene 6, including a view from behind the counter.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#image-stack">H3 Image stack</a> with the VRGDG image-edit template. Defaults use Seedreamstyle H3 Resume and MiniMax H3 Image Enhancer LoRAs. Python runs the helper and FFmpeg builds the contact sheets.</p></td>
+              <td data-label="If you don’t have a song"><p>Use a scene list or story brief. Add a song or cue sheet when you want the openings planned around musical beats.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">Builder API</span><code class="skill-id">vrgdg-builder-api</code></th>
+              <td data-label="What it does and an example"><p>Controls the Video Builder from chat. Creates or inspects projects, updates settings, rerenders scenes, selects takes and stitches.</p><p class="example">“Check scene 8, select the approved take, and restitch.”</p></td>
+              <td data-label="Models, nodes and tools"><p>Running ComfyUI with VRGDG Video Builder and Agent API routes. Use the bundled Python 3.9+ client or the connected API tool. Rendering uses the models and nodes for the selected project preset.</p><p>Builder LLM jobs need a configured LLM backend. RefMod projects need their selected RefMod weights. Inspecting a project needs no generation model.</p></td>
+              <td data-label="If you don’t have a song"><p>Inspect or edit project metadata with no track. For a music video, attach audio produced separately or use one of the three end-to-end song workflows.</p></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="skill-name">H3 Film</span><code class="skill-id">vrgdg-h3-film</code></th>
+              <td data-label="What it does and an example"><p>Makes a short film with a screenplay, H3-generated dialogue and sound, optional score, review and final assembly.</p><p class="example">“Make a short film with two speaking characters and a quiet score.”</p></td>
+              <td data-label="Models, nodes and tools"><p><a href="#video-stack">H3 Video stack</a> in Ref2VA with built-in audio and the film preset’s Turbo LoRA and latent upscaler. To generate reference art, use Z-Image Turbo with its Qwen 3 4B encoder, VAE and the Builder workflow’s Euler Discrete Scheduler node.</p><p>FFmpeg and Python. Whisper is optional for dialogue checks. <a href="vrgdg-h3-film/README.md">Film-specific downloads and setup</a></p></td>
+              <td data-label="If you don’t have a song"><p>Dialogue and ambience come from H3. An optional instrumental score uses MiniMax Music 3. Use YuE2 for a credits song, or bring your own music. <a href="https://huggingface.co/Comfy-Org/MiniMax-Music-3">Music 3 model files</a></p></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="no-results" hidden>No skills match those filters.</p>
+      </div>
+    </section>
+
+    <section id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Model and node setup</h2>
+      <div class="setup-grid">
+        <article class="setup-card" id="video-stack">
+          <h3>H3 Video stack</h3>
+          <p>For the packaged Builder workflows, run ComfyUI with VRGDG Video Builder. The native H3 files include a video checkpoint, the H3 Qwen3-VL text encoder, video VAE and audio VAE. Match their filenames to the selected graph. <a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native">ComfyUI H3 setup and model links</a></p>
+          <ul>
+            <li><strong>Two-pass graphs</strong> commonly use KJNodes, VideoHelperSuite, MiniMax H3 Audio T8 and the H3 latent-upscaler backend. They also need the selected Turbo or refiner LoRA and the learned latent-upscaler weights.</li>
+            <li><strong>Auto presets</strong> use the Singularity Ref2VA v1.3 checkpoint by default. ORG uses the preset Turbo LoRA, SR uses Self-Refining Sampler+, LCA uses the Builder’s LiteCa cache, and AF/AF+ use the AnyFlow 2.0 loader, sigma nodes and matching Ref2VA weights.</li>
+            <li><strong>RTX VSR</strong> settings require a supported NVIDIA setup and the corresponding RTX nodes. Use a compatible output method in the selected workflow if you have other hardware.</li>
+          </ul>
+          <p class="source"><a href="https://github.com/vrgamegirl19/comfyui-vrgamedevgirl">VRGDG node pack</a> · <a href="https://github.com/kijai/ComfyUI-KJNodes">KJNodes</a> · <a href="https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite">VideoHelperSuite</a> · <a href="https://github.com/T8mars/comfyui-minimax-h3-audio-T8">Audio T8</a> · <a href="https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler">Latent upscaler</a> · <a href="https://github.com/NVlabs/AnyFlow">AnyFlow</a> · <a href="https://github.com/Comfy-Org/Nvidia_RTX_Nodes_ComfyUI">RTX nodes</a></p>
+        </article>
+        <article class="setup-card" id="image-stack">
+          <h3>H3 Image stack</h3>
+          <p>Use the MiniMax H3 Image checkpoint, an H3 Qwen3-VL encoder and the H3 Image VAE. The skills’ image helpers use the VRGDG H3 Image edit workflow and its image loading and resizing nodes.</p>
+          <p>Install the image LoRAs selected by the skill’s preset. The Start Frames and Surprise presets name Seedreamstyle H3 Resume and MiniMax H3 Image Enhancer. The Image + Ref workflow documents a DMAD and enhancer preset. These are image weights, separate from H3 Video’s Turbo LoRA.</p>
+          <p class="source"><a href="https://huggingface.co/Comfy-Org/MiniMax-H3-Image">H3 Image model files</a> · <a href="https://github.com/vrgamegirl19/comfyui-vrgamedevgirl">VRGDG image workflow</a></p>
+        </article>
+        <article class="setup-card" id="automated-yue2">
+          <h3>YuE2 automation inside a skill</h3>
+          <p>The bundled song scripts call the VRGDG YuE2 Installer and Generate nodes and use an installed YuE2 environment. Set <code>YUE2_ROOT</code> when that workflow expects it. Auto Music Video and Auto Ref Music Video use the music helper in H3 Film. Surprise Music Video includes its own script.</p>
+          <p>If you use the native ComfyUI YuE2 or ACE template, give the exported track to the skill as its input. <a href="#make-a-song">See the native song options</a>.</p>
+        </article>
+        <article class="setup-card" id="audio-tools">
+          <h3>Stems, lyric timing and media tools</h3>
+          <p><strong>Demucs</strong> separates the supplied song into vocals and instrument stems. The VRGDG stem node or the skill’s local Python splitter can do this. Use already-supplied stems where the workflow accepts them.</p>
+          <p><strong>ElevenLabs</strong> is a service for the workflows that call Scribe or Forced Alignment. Set <code>ELEVENLABS_API_KEY</code> or <code>ELEVENLABS_KEY_FILE</code> where the skill supports it. The band skill’s local Stable-ts and Whisper path uses no ElevenLabs account.</p>
+          <p><strong>FFmpeg and FFprobe</strong> handle media conversion, audio edits, frame extraction and output checks. Put them on PATH for the skills that call them.</p>
+          <p class="source"><a href="https://github.com/facebookresearch/demucs">Demucs</a> · <a href="https://github.com/jianfch/stable-ts">Stable-ts</a> · <a href="https://elevenlabs.io/docs/api-reference/forced-alignment/create">ElevenLabs Forced Alignment</a> · <a href="https://ffmpeg.org/download.html">FFmpeg downloads</a></p>
+        </article>
+      </div>
+      <div class="install">
+        <h3>Install and check the workflow you choose</h3>
+        <p>Extract the ZIP. Copy the chosen skill folder and any companions it needs into your Claude skills directory. Model weights, custom nodes and other dependency installs are separate. For Builder jobs, check the chosen preset against the installed graph before queuing. The film skill includes <code>check_env.py</code>, the music video skills include their own input checks, and Builder API exposes <code>/settings/preflight</code>.</p>
+        <p class="source">The extracted kit also includes the <a href="README.md">bundle setup README</a> and the <a href="vrgdg-h3-music-video/references/music-video-prompt-guide.md">H3 music-video prompt guide</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const filters = document.querySelector("#filters");
+    const query = document.querySelector("#query");
+    const autoSong = document.querySelector("#auto-song");
+    const count = document.querySelector("#count");
+    const noResults = document.querySelector("#no-results");
+    const rows = [...document.querySelectorAll("tbody tr")];
+    const searchText = rows.map(row => row.textContent.toLowerCase().replace(/\s+/g, " "));
+
+    function updateRows() {
+      const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      rows.forEach((row, index) => {
+        const matchesSong = !autoSong.checked || row.dataset.autoSong === "true";
+        row.hidden = !matchesSong || !terms.every(term => searchText[index].includes(term));
+        if (!row.hidden) visible += 1;
+      });
+      count.textContent = `${visible} ${visible === 1 ? "skill" : "skills"}`;
+      noResults.hidden = visible > 0;
+    }
+
+    query.addEventListener("input", updateRows);
+    autoSong.addEventListener("change", updateRows);
+    filters.hidden = false;
+    updateRows();
+  </script>
+</body>
+</html>

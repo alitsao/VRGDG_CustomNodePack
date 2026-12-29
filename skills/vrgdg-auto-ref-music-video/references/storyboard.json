@@ -1,0 +1,27 @@
+{
+  "subjects": [
+    {"id":"lead","name":"Iris","image":"refs/iris.png","description":"Adult lead singer with a black glass collar and copper curls."},
+    {"id":"kit","name":"Sol","members":["sol"],"image":"refs/sol_kit.png","description":"Drummer at a brushed copper kit."},
+    {"id":"crew","name":"Bell crew","members":["rue","tam"],"image":"refs/crew.png","description":"Two bell tenders in ash-grey linen."}
+  ],
+  "locations": [
+    {"id":"hall","name":"Bell foundry","image":"refs/hall.png","description":"Bronze bells, steel rails, and a skylight across the casting floor."}
+  ],
+  "scenes": [
+    {
+      "end":8, "refs":["lead","kit","hall"],"lyrics":"Let it ring",
+      "shots":[
+        {"at":0,"drive":["vocals","drums"],"text":"Eye-level medium two-shot in the bell foundry from {hall}. Iris from {lead} leans into a copper stand microphone at screen left, eyes fierce. Behind her at screen right, Sol from {kit} drives a fill across the copper toms. The camera tracks right past a hanging chain as skylight glances off the drums.","sing":[{"id":"lead","words":[1,3],"emotion":"defiant"}]},
+        {"at":3,"drive":["drums"],"text":"From just above the rim, the descending stick of Sol from {kit} strikes the copper tom. The camera tilts with the rebound toward the cymbal."},
+        {"at":5.5,"drive":["drums"],"text":"Three-quarter medium close-up of Sol from {kit} behind the vibrating cymbal. His shoulders pivot into the next roll as a stripe of skylight crosses his cheek."}
+      ]
+    },
+    {
+      "end":14,"refs":["hall","crew"],
+      "shots":[
+        {"at":0,"drive":["other"],"text":"Low medium view along the casting rail of {hall}. The two bell tenders from {crew} haul a taut rope together, stepping into amber furnace light. A lateral dolly reveals the swinging bell between their shoulders."},
+        {"at":3.5,"drive":["other"],"text":"Tight side view of the same swinging bronze bell in {hall}. The clapper sweeps across its lip as the camera follows the arc."}
+      ]
+    }
+  ]
+}

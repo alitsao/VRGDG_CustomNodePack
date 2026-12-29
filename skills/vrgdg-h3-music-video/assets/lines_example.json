@@ -1,0 +1,15 @@
+{
+  "voices": {
+    "guide": {
+      "id": "<voice ID>",
+      "name": "<voice name>"
+    }
+  },
+  "lines": [
+    {
+      "key": "intro_guide",
+      "who": "guide",
+      "text": "The first train leaves at dawn."
+    }
+  ]
+}

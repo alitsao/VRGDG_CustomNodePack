@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add [11 Claude skills](skills/README.md) for music videos, short films, start frames and band character sheets, with a browser setup guide.
 - Add the VRGDG MiniMax node: a one-button studio for MiniMax H3 text, image and reference to video with two-pass batched refinement, size and VRAM window presets, advanced pass 1 / pass 2 settings and a setup check with download links.
 - Add two 2 Pass + Face Fix workflows for videos with more than one person, [HQ](optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_HQ_MultiPerson.json) and [LowVRAM](optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_LowVRAM_MultiPerson.json). They find the person in your pictures and fix only that face. The one-person workflows are unchanged.
 - Add the nodes behind them (`face_fix/VRGDG_H3FaceMatchNodes.py`): find this person, write the close-up prompt when several people speak or sing, and paste only this person. The first run downloads the SFace face recognition model (39 MB, Apache 2.0). No new Python packages.
