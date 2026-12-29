@@ -4,7 +4,7 @@
 
 **The full 3D version, and the whole process from the song to the finished video.**
 
-[3D video](https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@c0ee58d/demos/happy-for-a-minute-3d/happy_for_a_minute_3d.mp4) · [3D to finished video](#from-3d-to-the-finished-video) · [Reference pictures](#2-reference-pictures) · [The 3D people](#6-the-people-in-the-3d-video) · [One moment, four cameras](#7-one-moment-four-cameras) · [Singer only face fix](#10-fixing-only-the-singers-face) · [Full process](#the-full-process) · [Tips](#if-you-try-this) · [Make your own](#make-your-own)
+[3D video](https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@c0ee58d/demos/happy-for-a-minute-3d/happy_for_a_minute_3d.mp4) · [3D to finished video](#from-3d-to-the-finished-video) · [Reference pictures](#2-reference-pictures) · [The 3D people](#6-the-people-in-the-3d-video) · [One moment, four cameras](#7-one-moment-four-cameras) · [Singer-only face fix](#10-fixing-only-the-singers-face) · [Multi-person workflows](#make-your-own) · [Full process](#the-full-process) · [Tips](#if-you-try-this) · [Make your own](#make-your-own)
 
 <a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@c0ee58d/demos/happy-for-a-minute-3d/happy_for_a_minute_3d.mp4"><img src="happy_for_a_minute_3d.webp" width="100%" alt="The 3D version of the music video: simple colored figures in a 3D bowling alley"></a>
 
@@ -27,7 +27,7 @@ This is how I made *Happy for a Minute*, a 3:06 music video in a 90s bowling all
 
 The short version: my AI agents built the bowling alley in my 3D Director app and planned every shot in it. Each person is a simple doll in the colors of their real clothes, with a white nose that shows which way they face, and **no arms**. H3 gets the camera, the cuts and the positions from that 3D video, the looks from pictures, and every arm, hand and leg movement from the prompt.
 
-It uses the same idea as [I Missed Me](../i-missed-me-3d/README.md), which had one girl alone in a roller rink. This time there are four people in the room, so the new parts are how H3 knows who is who, how to stop it from copying the 3D bodies, and how to fix only the singer's face in a group.
+It uses the same idea as [I Missed Me](../i-missed-me-3d/README.md), which had one girl alone in a roller rink. This time there are four people in the room, so the new parts are how H3 knows who is who, how to stop it from copying the 3D bodies, and how to fix only the singer's face in a group. You can do that in ComfyUI with the [multi-person Face Fix workflows](../../optional_nodes/face_fix/README.md#videos-with-more-than-one-person).
 
 **Steps:** [1. Song and scenes](#1-song-and-scenes) · [2. Reference pictures](#2-reference-pictures) · [3. The 3D world](#3-the-3d-world) · [4. Telling the agent what I wanted](#4-telling-the-agent-what-i-wanted) · [5. The whole video in 3D](#5-the-whole-video-in-3d) · [6. The people in the 3D video](#6-the-people-in-the-3d-video) · [7. One moment, four cameras](#7-one-moment-four-cameras) · [8. The prompt](#8-the-prompt) · [9. Rendering](#9-rendering) · [10. Fixing only the singer's face](#10-fixing-only-the-singers-face) · [11. Reviewing](#11-reviewing) · [12. Finish](#12-finish)
 
@@ -181,7 +181,7 @@ H3 gets blurry when a face is small in the picture, so I use a face fix that re-
 
 <a href="https://cdn.jsdelivr.net/gh/vrgamegirl19/VRGDG_CustomNodePack@c0ee58d/demos/happy-for-a-minute-3d/face_fix_singer_only.mp4"><img src="face_fix_singer_only.webp" width="100%" alt="Two group shots, normal pass 2 on the left and with the face fix on the right, first the full shot and then zoomed in on the singer"></a>
 
-**Finding the singer by her face is new and isn't in the shared [face fix workflows](../../optional_nodes/face_fix/README.md) yet.** Those follow one face per shot, and you can't tell them which one.
+**You can do this with the [multi-person MiniMax H3 Face Fix workflows](../../optional_nodes/face_fix/README.md#videos-with-more-than-one-person).** They fix one person you choose per run. Load that person's character sheet in **PICTURE 1** and their face close-ups in **PICTURE 2**. The **CHECK** picture shows the selected face in yellow and the others in blue. If it picks the wrong person, use the face letter from the check picture in `pick_person` (for example, `2=B`) and run again. The [multi-person video tutorial](../../optional_nodes/face_fix/README.md#more-than-one-person) walks through the setup and corrections.
 
 ### 11. Reviewing
 
@@ -225,7 +225,8 @@ About **4 to 5 hours of my own time** and **just under 10 hours of rendering**, 
 
 ## Make your own
 
-- **[2 Pass + Face Fix workflows](../../optional_nodes/face_fix/README.md):** HQ and low VRAM. They make one scene at a time from your pictures, a song and a prompt, and don't need a 3D guide.
+- **[Multi-person 2 Pass + Face Fix](../../optional_nodes/face_fix/README.md#videos-with-more-than-one-person)** for choosing whose face to fix in group shots. Pick [HQ](../../optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_HQ_MultiPerson.json) or [LowVRAM](../../optional_nodes/face_fix/workflows/VRGDG_H3_2Pass_FaceFix_LowVRAM_MultiPerson.json).
+- **[One-person 2 Pass + Face Fix](../../optional_nodes/face_fix/README.md#pick-a-workflow)** for scenes with one person. Both the one-person and multi-person workflows make a scene from your pictures, a song and a prompt.
 - **[90s Vibe FX](../../optional_nodes/PostProcessScripts/README.md):** a film look for any finished video.
 - **[I Missed Me](../i-missed-me-3d/README.md):** the full process of the first video made this way.
 - **[Video Builder](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl):** for full-length music videos, with automated scene generation, timing and stitching.
